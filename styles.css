@@ -573,8 +573,15 @@ body[data-project="rag"]{--pc:#6f4423;--pd:#573419}
 .drawer-nav span{color:rgba(242,236,223,.55)}
 
 /* the scrim carries the project's colour too */
-.scrim{background:rgba(20,17,13,.55)}
-body.drawer-open .scrim{background:color-mix(in srgb, var(--pd,#141210) 15%, transparent)}
+.scrim{background:rgba(20,17,13,.8)}
+body.drawer-open .scrim{
+  background:color-mix(in srgb, var(--pd,#141210) 16%, rgba(20,17,13,.86));
+}
+/* nothing behind the panel should read as text, so the content column goes soft */
+@media (min-width:981px){
+  .content{transition:filter .6s ease}
+  body.drawer-open .content{filter:blur(7px) saturate(.8)}
+}
 
 /* ---------- phone ---------- */
 @media (max-width:980px){
