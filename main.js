@@ -163,14 +163,12 @@
   var progress = document.querySelector('.progress i');
   var nums = Array.prototype.slice.call(document.querySelectorAll('.sec-num'));
   var blocks = Array.prototype.slice.call(document.querySelectorAll('.block'));
-  var mini = document.querySelector('.mini');
   var ticking = false;
 
   function onScroll() {
     var y = window.pageYOffset || document.documentElement.scrollTop;
     var h = document.documentElement.scrollHeight - window.innerHeight;
     if (progress) progress.style.transform = 'scaleY(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
-    if (mini) mini.classList.toggle('on', y > 240);
 
     /* horizontal run */
     if (work && track && window.innerWidth > 980 && maxShift > 0) {
@@ -266,7 +264,7 @@
       el.addEventListener('mouseleave', function () { cursor.classList.remove('hot'); });
     };
     document.querySelectorAll('.card').forEach(function (el) { setLabel(el, 'read'); });
-    document.querySelectorAll('.toc a, .mini-nav a').forEach(function (el) { setLabel(el, 'jump'); });
+    document.querySelectorAll('.toc a').forEach(function (el) { setLabel(el, 'jump'); });
     document.querySelectorAll('.entry-head').forEach(function (el) { setLabel(el, 'open'); });
     document.querySelectorAll('.drawer-close').forEach(function (el) { setLabel(el, 'close'); });
     document.querySelectorAll('a[href^="http"], a[href^="mailto"]').forEach(function (el) { setLabel(el, 'go'); });
