@@ -181,7 +181,7 @@ h2{
 .work-head h2{font-size:clamp(1.8rem,2.8vw,2.5rem)}
 .work-head .sec-note{margin-top:.55rem}
 
-.track-wrap.scrolled{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 93%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 93%,transparent 100%)}
+.track-wrap.scrolled{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 11%,#000 93%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 11%,#000 93%,transparent 100%)}
 .track-wrap{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(to right,#000 0,#000 93%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 93%,transparent 100%)}
 .track{display:flex;gap:clamp(2rem,4vw,4.5rem);will-change:transform}
 @property --lift{syntax:'<length>';inherits:false;initial-value:0px}
