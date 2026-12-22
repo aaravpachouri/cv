@@ -178,6 +178,7 @@
       var total = work.offsetHeight - window.innerHeight;
       var p = clamp(-r.top / (total || 1), 0, 1);
       track.style.transform = 'translate3d(' + (-p * maxShift).toFixed(1) + 'px,0,0)';
+      if (track.parentElement) track.parentElement.classList.toggle('scrolled', p > 0.02);
       if (trackbar) trackbar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
       if (hint) hint.textContent = p < 0.985 ? 'Scroll →' : 'Tap a project';
       setCount(p);
