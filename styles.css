@@ -29,6 +29,7 @@ body{
 body.loading,body.locked{overflow:hidden}
 ::selection{background:var(--accent);color:var(--paper)}
 a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .mono{font-family:var(--mono);font-weight:400;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
 
 /* ---------- grain ---------- */
@@ -183,13 +184,19 @@ h2{
 .track-wrap.scrolled{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 93%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 4%,#000 93%,transparent 100%)}
 .track-wrap{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(to right,#000 0,#000 93%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 93%,transparent 100%)}
 .track{display:flex;gap:clamp(2rem,4vw,4.5rem);will-change:transform}
+@property --lift{syntax:'<length>';inherits:false;initial-value:0px}
+
 .card{
+  --q:1;--lift:0px;
   flex:0 0 clamp(18rem,29vw,24rem);
   display:flex;flex-direction:column;
   min-height:clamp(15rem,30vh,20rem);
   padding:1.3rem 0 0;border-top:1px solid var(--rule);
   position:relative;cursor:pointer;outline:none;
-  transition:transform .7s var(--ease);
+  transform:translate3d(0,calc((1 - var(--q)) * 30px + var(--lift)),0);
+  opacity:calc(.1 + .9 * var(--q));
+  transition:--lift .45s var(--ease);
+  will-change:transform;
 }
 .card::before{
   content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;
@@ -197,7 +204,7 @@ h2{
   transition:transform .7s var(--ease);
 }
 .card:hover::before,.card:focus-visible::before{transform:scaleX(1)}
-.card:hover,.card:focus-visible{transform:translateY(-6px)}
+.card:hover,.card:focus-visible{--lift:-7px}
 .card-idx{color:rgba(22,19,15,.34);transition:color .35s}
 .card:hover .card-idx,.card:focus-visible .card-idx{color:var(--accent)}
 .card-name{
@@ -261,7 +268,10 @@ h2{
   border-bottom:1px solid var(--rule);padding-bottom:.18rem;
   transition:color .3s,border-color .3s;
 }
-.links a::after{content:" ↗";font-size:.72em;color:var(--muted);transition:color .3s}
+.links a::after{content:" ↗";font-size:.72em;color:var(--muted);transition:color .3s,transform .4s var(--ease);display:inline-block}
+.links a{transition:color .3s,border-color .3s,transform .4s var(--ease)}
+.links a:hover,.links a:focus-visible{transform:translateY(-2px)}
+.links a:hover::after{transform:translate(.18rem,-.18rem)}
 .links a:hover,.links a:focus-visible{color:var(--accent);border-color:var(--accent)}
 .links a:hover::after{color:var(--accent)}
 
@@ -272,6 +282,30 @@ h2{
 .fact dt{color:var(--muted);font-size:.62rem;padding-top:.28rem}
 .fact dd{margin:0;font-size:1.05rem;color:var(--ink)}
 .fact .sub{display:block;margin-top:.4rem;color:var(--muted);font-size:.95rem}
+
+/* ---------- on the field ---------- */
+.field-band{
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(1.6rem,4.5vw,3.6rem);align-items:start;
+  padding-top:clamp(1.2rem,3vw,1.9rem);
+}
+.field-count{
+  display:grid;gap:.75rem;justify-items:start;
+  padding-right:clamp(1.4rem,4vw,3rem);
+  border-right:1px solid var(--rule);
+}
+.field-num{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(5rem,11.5vw,9.5rem);line-height:.74;letter-spacing:-.03em;
+  display:block;overflow:hidden;padding-bottom:.04em;
+}
+.field-num>span{display:block;transform:translateY(112%);transition:transform 1.2s var(--ease) .05s}
+.field-band.in .field-num>span{transform:none}
+.field-rule{display:block;width:100%;max-width:12rem;height:1px;background:var(--rule);overflow:hidden}
+.field-rule i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1.15s var(--ease) .4s}
+.field-band.in .field-rule i{transform:scaleX(1)}
+.field-label{color:var(--muted);font-size:.6rem;letter-spacing:.14em}
+.field-facts{margin:0}
 
 .todo{color:var(--accent);border-bottom:1px dashed rgba(166,60,27,.5);padding-bottom:1px}
 .todo-note{
@@ -341,7 +375,10 @@ h2{
   color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(244,241,234,.35);
   padding-bottom:.2rem;transition:color .3s,border-color .3s;
 }
-.panel-links a::after{content:" ↗";font-size:.72em;color:rgba(244,241,234,.5)}
+.panel-links a::after{content:" ↗";font-size:.72em;color:rgba(244,241,234,.5);display:inline-block;transition:transform .4s var(--ease)}
+.panel-links a{transition:color .3s,border-color .3s,transform .4s var(--ease)}
+.panel-links a:hover{transform:translateY(-2px)}
+.panel-links a:hover::after{transform:translate(.18rem,-.18rem)}
 .panel-links a:hover{color:#e9c9a8;border-color:#e9c9a8}
 .panel.active .panel-num,.panel.active .panel-name,.panel.active .panel-line,
 .panel.active .panel-body,.panel.active .panel-meta,.panel.active .panel-links{
@@ -353,6 +390,11 @@ h2{
 .panel.active .panel-meta{animation-delay:.2s}
 .panel.active .panel-links{animation-delay:.25s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.panel.active::after{animation:numdraw .95s var(--ease) both}
+@keyframes numdraw{from{opacity:0;clip-path:inset(0 0 92% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.panel.active.leaving{animation:panelOut .17s ease forwards}
+.panel.active.leaving>*{animation:none!important}
+@keyframes panelOut{to{opacity:0;transform:translateY(-10px)}}
 
 .drawer-nav{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
@@ -365,7 +407,13 @@ h2{
   letter-spacing:.14em;text-transform:uppercase;transition:color .3s;
 }
 .drawer-nav button:hover{color:var(--paper)}
-.drawer-nav span{color:rgba(244,241,234,.38);font-size:.58rem}
+.drawer-nav span{color:rgba(244,241,234,.38);font-size:.58rem;font-variant-numeric:tabular-nums}
+.drawer-nav button{
+  background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;
+  transition:color .3s,background-size .45s var(--ease),transform .4s var(--ease);
+}
+.drawer-nav button:hover{background-size:100% 1px;transform:translateY(-1px)}
 
 /* ---------- view transitions ---------- */
 ::view-transition-old(root){animation:vt-out .32s ease forwards}
@@ -400,7 +448,8 @@ h2{
   }
   .track::-webkit-scrollbar{display:none}
   .card{scroll-snap-align:start;flex:0 0 100%;min-height:0;padding-bottom:.4rem}
-  .card:hover{transform:none}
+  .card:hover{--lift:0px}
+  .card{--q:1;opacity:1;transform:none;will-change:auto}
   .card-meta{padding-top:1.1rem}
   .work-foot{display:flex;padding-top:.6rem}
   .work-foot .bar{flex:1}
@@ -410,6 +459,10 @@ h2{
   .entry-head{grid-template-columns:1.7rem minmax(0,1fr);gap:.3rem .7rem}
   .entry-meta{grid-column:2;text-align:left;padding-top:.1rem;font-size:.58rem}
   .fact{grid-template-columns:minmax(0,1fr);gap:.35rem}
+  .field-band{grid-template-columns:minmax(0,1fr);gap:1.6rem;padding-top:1.4rem}
+  .field-count{border-right:0;padding:0;gap:.6rem}
+  .field-num{font-size:clamp(4.6rem,22vw,7rem)}
+  .field-rule{max-width:none}
   .fact dt{padding-top:0}
   .sec-num{font-size:2.6rem}
 }
@@ -429,6 +482,8 @@ h2{
   .name .line>span,.statement .word,.tag,.rail-bottom{opacity:1;transform:none}
   .cursor,.progress,.grain{display:none}
   .track{overflow-x:auto}
+  .card{--q:1;--lift:0px;opacity:1;transform:none}
+  .panel.active::after{animation:none;clip-path:none;opacity:1}
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
 
@@ -448,6 +503,11 @@ h2{
   .reveal{opacity:1!important;transform:none!important}
   .block{margin-bottom:1.2rem;padding-top:.6rem;break-inside:avoid}
   .sec-num{font-size:16pt;-webkit-text-stroke:0;color:#999}
+  .field-band{display:block}
+  .field-count{border:0;padding:0 0 .6rem}
+  .field-num{font-size:26pt;overflow:visible}
+  .field-num>span{transform:none}
+  .field-rule i{transform:scaleX(1)}
   a{text-decoration:none;color:#000}
   .links a::after,.panel-links a::after{content:""}
 }
@@ -516,6 +576,7 @@ h2{
 #work .sec-num.passed{-webkit-text-stroke-color:rgba(166,60,27,.66)}
 #education .sec-num.passed{-webkit-text-stroke-color:rgba(143,90,10,.66)}
 #tools .sec-num.passed{-webkit-text-stroke-color:rgba(30,63,110,.62)}
+#field .sec-num.passed{-webkit-text-stroke-color:rgba(166,60,27,.66)}
 
 /* ---------- the colour field: Outside the repos ---------- */
 #outside{
