@@ -401,7 +401,7 @@ h2{
   .work-sticky{position:static;height:auto;display:block;padding:2.4rem 0 0;gap:0}
   html{scroll-padding-top:3.8rem}
   .work{margin-bottom:2.4rem}
-  .track-wrap{overflow:visible;margin-right:calc(-1 * clamp(1.1rem,5vw,2rem));-webkit-mask-image:none;mask-image:none}
+  .track-wrap{overflow:visible;margin-right:calc(-1 * clamp(1.1rem,5vw,2rem));-webkit-mask-image:linear-gradient(to right,#000 0,#000 91%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 91%,transparent 100%)}
   .track{
     overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
     -webkit-overflow-scrolling:touch;padding:0 clamp(1.1rem,5vw,2rem) 1rem 0;
