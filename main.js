@@ -51,8 +51,10 @@
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         var el = e.target;
-        var i = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-        el.style.setProperty('--d', Math.min(i, 6) * 60 + 'ms');
+        if (!el.style.getPropertyValue('--d')) {
+          var i = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+          el.style.setProperty('--d', Math.min(i, 6) * 60 + 'ms');
+        }
         el.classList.add('in');
         io.unobserve(el);
       });
@@ -85,8 +87,32 @@
     countEl.textContent = pad(i) + ' / ' + pad(order.length);
   }
 
+  var relX = [], cardW = [], lastQ = [];
+
+  function layoutCards() {
+    if (!cards.length) return;
+    var base = cards[0].offsetLeft;
+    relX = cards.map(function (c) { return c.offsetLeft - base; });
+    cardW = cards.map(function (c) { return c.offsetWidth; });
+  }
+
+  /* cards slide up and fade in as they reach the run, one CSS var each */
+  function assemble(shift, wrapW) {
+    if (reduce || !cards.length || !wrapW || window.innerWidth <= 980) return;
+    for (var i = 0; i < cards.length; i++) {
+      var x = relX[i] - shift;
+      var q = clamp((wrapW - x) / (wrapW * 0.34), 0, 1);
+      q = q * q * (3 - 2 * q);
+      if (lastQ[i] === undefined || Math.abs(q - lastQ[i]) > 0.02) {
+        cards[i].style.setProperty('--q', q.toFixed(2));
+        lastQ[i] = q;
+      }
+    }
+  }
+
   function layoutWork() {
     if (!work || !track) return;
+    layoutCards();
     if (window.innerWidth <= 980) {
       work.style.height = '';
       track.style.transform = '';
@@ -109,12 +135,48 @@
   var current = 0;
   var drawerCount = document.getElementById('drawer-count');
 
+  var swapToken = 0;
+
+  function setPanel(panel) {
+    panels.forEach(function (p) {
+      p.classList.remove('leaving');
+      p.classList.toggle('active', p === panel);
+    });
+  }
+
+  function countTo(from, to) {
+    if (!drawerCount) return;
+    var total = ' / ' + pad(order.length);
+    if (reduce || from === to) { drawerCount.textContent = pad(to) + total; return; }
+    var t0 = performance.now(), dur = 280;
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      drawerCount.textContent = pad(Math.round(from + (to - from) * e)) + total;
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
   function openDrawer(key) {
     var panel = panels.filter(function (p) { return p.dataset.panel === key; })[0];
     if (!panel) return;
+    var wasOpen = drawer.classList.contains('open');
+    var from = current + 1;
     current = Math.max(0, order.indexOf(key));
-    if (drawerCount) drawerCount.textContent = pad(current + 1) + ' / ' + pad(order.length);
-    panels.forEach(function (p) { p.classList.toggle('active', p === panel); });
+
+    var token = ++swapToken;
+    var active = panels.filter(function (p) { return p.classList.contains('active'); })[0];
+    if (wasOpen && !reduce && active && active !== panel) {
+      active.classList.add('leaving');
+      setTimeout(function () {
+        if (token !== swapToken) return;
+        countTo(from, current + 1);
+        setPanel(panel);
+      }, 170);
+    } else {
+      countTo(from, current + 1);
+      setPanel(panel);
+    }
     body.setAttribute('data-project', key);
     drawer.classList.add('open');
     scrim.classList.add('on');
@@ -181,6 +243,7 @@
       if (track.parentElement) track.parentElement.classList.toggle('scrolled', p > 0.02);
       if (trackbar) trackbar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
       if (hint) hint.textContent = p < 0.985 ? 'Scroll →' : 'Tap a project';
+      assemble(p * maxShift, track.parentElement.clientWidth);
       setCount(p);
     } else if (track && window.innerWidth <= 980) {
       var sp = track.scrollWidth - track.clientWidth;
@@ -272,6 +335,31 @@
     document.querySelectorAll('a[href^="http"], a[href^="mailto"]').forEach(function (el) { setLabel(el, 'go'); });
     document.addEventListener('mouseleave', function () { body.classList.remove('cursor-ready'); });
     document.addEventListener('mouseenter', function () { if (seen) body.classList.add('cursor-ready'); });
+  }
+
+  /* ---------- hero tracks the pointer, only while the mouse moves ---------- */
+  var heroName = document.querySelector('.name');
+  var heroTag = document.querySelector('.tag');
+  var heroStatement = document.querySelector('.statement');
+  var heroRule = document.querySelector('.name-rule');
+  if (heroName && !reduce) {
+    var hx = 0, hy = 0, sx = 0, sy = 0, hRunning = false;
+    var paintHero = function () {
+      sx += (hx - sx) * 0.08; sy += (hy - sy) * 0.08;
+      heroName.style.transform = 'translate3d(' + (sx * 7).toFixed(2) + 'px,' + (sy * 5).toFixed(2) + 'px,0)';
+      if (heroTag) heroTag.style.transform = 'translate3d(' + (sx * 3).toFixed(2) + 'px,' + (sy * 2).toFixed(2) + 'px,0)';
+      if (heroStatement) heroStatement.style.transform = 'translate3d(' + (sx * -5).toFixed(2) + 'px,' + (sy * -3).toFixed(2) + 'px,0)';
+      if (heroRule) heroRule.style.transform = 'translate3d(' + (sx * -3).toFixed(2) + 'px,' + (sy * -2).toFixed(2) + 'px,0)';
+      if (Math.abs(hx - sx) > 0.002 || Math.abs(hy - sy) > 0.002) requestAnimationFrame(paintHero);
+      else hRunning = false;
+    };
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (body.classList.contains('drawer-open')) return;
+      hx = (e.clientX / window.innerWidth - 0.5) * 2;
+      hy = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (!hRunning) { hRunning = true; requestAnimationFrame(paintHero); }
+    }, { passive: true });
   }
 
   /* ---------- clock ---------- */
