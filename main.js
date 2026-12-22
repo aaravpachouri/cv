@@ -115,6 +115,7 @@
     current = Math.max(0, order.indexOf(key));
     if (drawerCount) drawerCount.textContent = pad(current + 1) + ' / ' + pad(order.length);
     panels.forEach(function (p) { p.classList.toggle('active', p === panel); });
+    body.setAttribute('data-project', key);
     drawer.classList.add('open');
     scrim.classList.add('on');
     drawer.setAttribute('aria-hidden', 'false');
@@ -129,6 +130,7 @@
     drawer.classList.remove('open');
     scrim.classList.remove('on');
     drawer.setAttribute('aria-hidden', 'true');
+    body.removeAttribute('data-project');
     body.classList.remove('drawer-open');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
