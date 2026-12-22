@@ -78,17 +78,6 @@ body.drawer-open .cursor.hot .cursor-label{color:var(--ink)}
 .progress i{display:block;width:100%;height:100%;background:var(--accent);transform:scaleY(0);transform-origin:top}
 
 /* ---------- mobile bar ---------- */
-.mini{
-  position:fixed;left:0;right:0;top:0;z-index:150;height:3.1rem;
-  display:none;align-items:center;justify-content:space-between;
-  padding:0 1.1rem;background:var(--paper);border-bottom:1px solid var(--rule);
-  transform:translateY(-100%);transition:transform .45s var(--ease);
-}
-.mini.on{transform:translateY(0)}
-.mini-name{font-family:var(--display);font-size:1.05rem}
-.mini-nav{display:flex;gap:1rem}
-.mini-nav a{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
-
 .skip{position:fixed;left:-999px;top:1rem;z-index:400;background:var(--ink);color:var(--paper);padding:.6rem 1rem;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em}
 .skip:focus{left:1rem}
 
@@ -295,6 +284,7 @@ h2{
 .foot .mono{font-size:.62rem;color:var(--muted);margin-bottom:.6rem}
 .foot a{text-decoration:none;border-bottom:1px solid var(--rule);transition:color .3s,border-color .3s}
 .foot a:hover{color:var(--accent);border-color:var(--accent)}
+.totop{display:none;margin-top:1rem!important}
 
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform 1.1s var(--ease);transition-delay:var(--d,0ms)}
@@ -389,7 +379,6 @@ h2{
   .content{padding-top:0}
   .rail{position:static;height:auto;padding:1.4rem 0 0;justify-content:flex-start}
   .rail-bottom{margin-top:2rem}
-  .mini{display:flex}
   .toc{grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem .8rem;margin-bottom:1.4rem}
   .name{font-size:clamp(2.9rem,13vw,4.6rem)}
   .statement{max-width:none}
@@ -401,14 +390,14 @@ h2{
   .work-sticky{position:static;height:auto;display:block;padding:2.4rem 0 0;gap:0}
   html{scroll-padding-top:3.8rem}
   .work{margin-bottom:2.4rem}
-  .track-wrap{overflow:visible;margin-right:calc(-1 * clamp(1.1rem,5vw,2rem));-webkit-mask-image:linear-gradient(to right,#000 0,#000 91%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 91%,transparent 100%)}
+  .track-wrap{overflow:visible;margin-right:0;-webkit-mask-image:none;mask-image:none}
   .track{
     overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-    -webkit-overflow-scrolling:touch;padding:0 clamp(1.1rem,5vw,2rem) 1rem 0;
+    -webkit-overflow-scrolling:touch;padding:0 0 1rem 0;gap:1.25rem;
     transform:none!important;scrollbar-width:none;
   }
   .track::-webkit-scrollbar{display:none}
-  .card{scroll-snap-align:start;flex:0 0 74vw;min-height:0;padding-bottom:.4rem}
+  .card{scroll-snap-align:start;flex:0 0 100%;min-height:0;padding-bottom:.4rem}
   .card:hover{transform:none}
   .card-meta{padding-top:1.1rem}
   .work-foot{display:flex;padding-top:.6rem}
@@ -424,8 +413,9 @@ h2{
 }
 @media (max-width:520px){
   .toc{grid-template-columns:minmax(0,1fr)}
+  .totop{display:block}
   .entry-inner p{font-size:.97rem}
-  .card{flex:0 0 80vw}
+  .card{flex:0 0 100%}
 }
 
 /* ---------- reduced motion ---------- */
@@ -442,7 +432,7 @@ h2{
 
 /* ---------- print ---------- */
 @media print{
-  .loader,.cursor,.progress,.mini,.skip,.todo-note,.grain,.drawer,.scrim{display:none!important}
+  .loader,.cursor,.progress,.skip,.todo-note,.grain,.drawer,.scrim{display:none!important}
   :root{--paper:#fff;--ink:#000;--body:#000;--muted:#444;--rule:rgba(0,0,0,.25)}
   body{font-size:10.5pt}
   .page{display:block;padding:0;max-width:none}
