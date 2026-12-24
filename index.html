@@ -78,7 +78,19 @@
               <span class="card-idx mono">01</span>
               <h3 class="card-name">PLAYFORGE</h3>
               <p class="card-line">A fitness and habit app that works like a game.</p>
-              <span class="card-meta mono">2026 · TypeScript, React, Supabase</span>
+              <div class="card-detail">
+      <p>Most habit apps show you a graph and a number, and by the third day the graph is the only thing looking at you. I wanted something I would open for its own sake, so PLAYFORGE turns a goal into a quest, gives XP for logging a day, and puts eight screens behind it: a game world, a quest board, a training arena, nutrition, habits, progress, a coach and settings.</p>
+      <p>It is React and TypeScript on Vite, Supabase for accounts and storage, and a small Node server for the parts that need a key. The training generator rotates three sessions a day and moves sets, reps and rest forward over a four-week block, so week one is familiar and week four is lighter again.</p>
+      <p>The hard part was nutrition. A seven-day plan wants a language model, and a free model is offline or slow more often than not. When the model fails, times out, or returns a plan that does not pass validation, the app builds a labelled fallback menu from the user's diet and allergens and says plainly that no model was used. It does not pass a template off as an AI answer.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>React, TypeScript, Vite, Supabase, Node</dd></div>
+        <div><dt class="mono">Tests</dt><dd>29 unit tests, run on every push</dd></div>
+        <div><dt class="mono">Tried it</dt><dd>About 30 people, 14 made an account, seven logged a day, three came back</dd></div>
+        <div><dt class="mono">Open</dt><dd>Retention is the number I am trying to move</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://playforge-fawn.vercel.app" target="_blank" rel="noopener">Live app</a><a href="https://github.com/aaravpachouri/PLAYFORGE" target="_blank" rel="noopener">Code</a></p>
+              </div>
+              <span class="card-meta mono">2026 · TypeScript, React, Vite, Supabase</span>
               <span class="card-open mono">Read<span class="arrow">↗</span></span>
             </article>
 
@@ -86,7 +98,19 @@
               <span class="card-idx mono">02</span>
               <h3 class="card-name">Jarvis-MultiAgent</h3>
               <p class="card-line">Ten specialist AI agents behind one router.</p>
-              <span class="card-meta mono">2026 · Python · 487 tests</span>
+              <div class="card-detail">
+      <p>One chatbot doing every job does each one badly. JARVIS is ten agents with narrow jobs behind one front door: a router reads the request, works out which specialists it needs, splits compound requests into a workflow where dependent steps wait for their inputs, and merges the results into one answer.</p>
+      <p>Each agent declares what it can do instead of being hard-coded into the router, so adding an agent does not mean rewriting the routing. Every step is a typed contract with an ID, a parent and a timeout, and agents can hand work to each other. The dashboard reads the runtime event bus, so you watch a mission move.</p>
+      <p>The part I care about is honesty in the runtime. An agent shows ready only if a real handler is registered. A failed step marks everything that depended on it blocked instead of faking a result. The first version routed about half of everyday requests, so a learned advisor now fills in when the keyword rules and the model both miss. On a held-out set of 165 prompts, routing went from 48.5% to 73.9% with no false routes.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, SQLite, FastAPI dashboard, optional Ollama or Gemini</dd></div>
+        <div><dt class="mono">Tests</dt><dd>Over 870, passing on main, CI on Ubuntu and Windows</dd></div>
+        <div><dt class="mono">Routing</dt><dd>48.5% to 73.9% on my own held-out set, a signal rather than proof</dd></div>
+        <div><dt class="mono">Licence</dt><dd>MIT</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://github.com/aaravpachouri/Jarvis-MultiAgent" target="_blank" rel="noopener">Code</a></p>
+              </div>
+              <span class="card-meta mono">2026 · Python · 870+ tests · MIT</span>
               <span class="card-open mono">Read<span class="arrow">↗</span></span>
             </article>
 
@@ -94,7 +118,19 @@
               <span class="card-idx mono">03</span>
               <h3 class="card-name">AirAware-India</h3>
               <p class="card-line">Next-day air quality for Indian cities, with the honest version of the results.</p>
-              <span class="card-meta mono">2026 · Python, scikit-learn</span>
+              <div class="card-detail">
+      <p>Air quality data is public and almost unreadable. AirAware forecasts tomorrow's AQI for Indian cities from historical city data, reads live station numbers from OpenAQ, and turns both into one plain sentence with a line on how far to trust it.</p>
+      <p>A Random Forest over 26 cities, a Streamlit dashboard, and a pipeline that has to be reproducible before it is allowed to be impressive: chronological splits, an imputer fitted only on training rows, a download that checks its own checksum and fails closed if the file has moved.</p>
+      <p>The interesting part is the baselines. Current AQI is the dominant predictor, so a model can look good by repeating today. Against persistence on 8,220 held-out city-days it cuts error from 18.81 to 16.41 AQI points, R squared 0.890. On six cities it had never seen, it lost to persistence, 28.25 against 22.19, and the bootstrap interval includes zero. The station-level model did not beat its baseline either, so that forecast is switched off in the dashboard and a public ledger collects same-station evidence instead. I published the negative results and gated the feature on them.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, scikit-learn, Streamlit, GitHub Actions</dd></div>
+        <div><dt class="mono">Headline</dt><dd>MAE 16.41 against 18.81 for tomorrow equals today, on 8,220 rows</dd></div>
+        <div><dt class="mono">Not shown</dt><dd>Cross-city generalisation, and live-station accuracy</dd></div>
+        <div><dt class="mono">Data</dt><dd>OpenAQ research estimates, not official CPCB readings</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://github.com/aaravpachouri/AirAware-India" target="_blank" rel="noopener">Code</a><a href="https://airaware-india-s5nokzxacpzhwtvzwhscug.streamlit.app/" target="_blank" rel="noopener">Dashboard</a></p>
+              </div>
+              <span class="card-meta mono">2026 · Python, scikit-learn, Streamlit</span>
               <span class="card-open mono">Read<span class="arrow">↗</span></span>
             </article>
 
@@ -102,6 +138,18 @@
               <span class="card-idx mono">04</span>
               <h3 class="card-name">ScamShield</h3>
               <p class="card-line">Checks a suspicious message and explains why it's suspicious.</p>
+              <div class="card-detail">
+      <p>The scam messages that arrive here do not look like the ones in security blog posts. They arrive in Hinglish, as a screenshot, as a link with the letters spaced out. ScamShield takes a message, a link or a screenshot and returns a risk level with the evidence that produced it and a next step, instead of a label with nothing behind it.</p>
+      <p>A rules engine does the scoring: OTP requests, APK installs, advance fees, UPI collect traps, police pressure, urgency and threats. Text is normalised before it is matched, so spacing, unicode tricks and leetspeak do not carry a scam past the rules, and an awareness filter keeps "never share your OTP" out of the results. A language model is optional and can only raise a suspicion, never clear one. A repeat message hits a cache in under a millisecond instead of waiting on the model.</p>
+      <p>Across 1,387 messages in my labelled sets the rules score 99.8%, with three false positives and no missed scams. I do not present that as a real-world number, because most of those sets are template-generated or written by me, which makes it a robustness check. The false alarms taught me the most: a photo of an Aadhaar card sent to a relative, a college fee transfer, a crypto price alert.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, FastAPI, React, TypeScript</dd></div>
+        <div><dt class="mono">Tests</dt><dd>64, plus a nightly job that only opens a pull request if a candidate is strictly better</dd></div>
+        <div><dt class="mono">Speed</dt><dd>Rules run in milliseconds, cached repeats under a millisecond</dd></div>
+        <div><dt class="mono">Limit</dt><dd>My own test sets, not an independent benchmark</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://scam-shield-lyart-pi.vercel.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/aaravpachouri/ScamShield" target="_blank" rel="noopener">Code</a></p>
+              </div>
               <span class="card-meta mono">2026 · Python, FastAPI, React</span>
               <span class="card-open mono">Read<span class="arrow">↗</span></span>
             </article>
@@ -110,6 +158,18 @@
               <span class="card-idx mono">05</span>
               <h3 class="card-name">InboxMind</h3>
               <p class="card-line">A Gmail workspace that sorts the mail and drafts the replies.</p>
+              <div class="card-detail">
+      <p>InboxMind starts from the inbox instead of from a chat box. It connects Gmail, keeps its own index, and sorts what arrives into priority, category, what needs an answer and what can wait.</p>
+      <p>FastAPI behind a React dashboard. A background worker polls every five minutes and only reads: it syncs, it classifies, it stops. Sending and deleting stay behind explicit confirmation, and a draft is only sent when the request carries confirm_send. Gmail paging is the part that breaks quietly, so the sync is written to page through a mailbox without dropping or duplicating a message, and to resume where it stopped.</p>
+      <p>Analysis has two paths: deterministic rules that always run, and an optional local model through Ollama for summaries and drafts. With no model the app still classifies, and it says which path produced the answer. It runs on a free instance, so the first load after a quiet spell takes about a minute.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, FastAPI, React, TypeScript, Postgres in the deployed copy</dd></div>
+        <div><dt class="mono">Backend</dt><dd>About 2,700 lines across 11 modules</dd></div>
+        <div><dt class="mono">Tests</dt><dd>54, with Gmail mocked so no real mailbox is touched</dd></div>
+        <div><dt class="mono">Limit</dt><dd>Free hosting sleeps after 15 minutes idle</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://inboxmind-api-skqr.onrender.com" target="_blank" rel="noopener">Live</a><a href="https://github.com/aaravpachouri/InboxMind" target="_blank" rel="noopener">Code</a></p>
+              </div>
               <span class="card-meta mono">2026 · TypeScript, Node, Postgres</span>
               <span class="card-open mono">Read<span class="arrow">↗</span></span>
             </article>
@@ -118,6 +178,18 @@
               <span class="card-idx mono">06</span>
               <h3 class="card-name">RAG-Model</h3>
               <p class="card-line">Questions answered from my own class notes, with the page cited.</p>
+              <div class="card-detail">
+      <p>I revised from PDFs of class notes and kept getting answers I could not check. RAG-Model indexes the notes and answers only from them, with the page attached.</p>
+      <p>Pages are extracted with PyMuPDF, split into overlapping word chunks, embedded with a small sentence model and stored in ChromaDB. A cross-encoder reranker reorders the candidates, because embedding search alone scores near-identical chunks from the same document within a few percent of each other and picks the wrong page.</p>
+      <p>The hard part is making it abstain. Small local models answer from their training data even when told not to, so the reranker score is the gate: below the threshold the system says the notes do not cover it and never calls the model. Every answer prints the passages it used, with file and page, and the quote the model offers is checked word for word against what was retrieved. When it does not match, the citation is downgraded to unverified. Indexing is incremental, so adding one PDF costs only that PDF.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, PyMuPDF, sentence-transformers, ChromaDB, Ollama</dd></div>
+        <div><dt class="mono">Tests</dt><dd>76, including abstention and end-to-end retrieval</dd></div>
+        <div><dt class="mono">Hardware</dt><dd>Embeddings on a laptop RTX 3050 with CUDA, CPU fallback</dd></div>
+        <div><dt class="mono">Limit</dt><dd>A question close to covered material can still pass the gate</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://github.com/aaravpachouri/RAG-Model" target="_blank" rel="noopener">Code</a></p>
+              </div>
               <span class="card-meta mono">2026 · Python, Ollama</span>
               <span class="card-open mono">Read<span class="arrow">↗</span></span>
             </article>
@@ -157,8 +229,6 @@
             </div>
           </div>
         </article>
-
-        <p class="todo-note reveal">[ Competitions, hackathons and certifications — to add. ]</p>
       </div>
     </section>
 
@@ -238,54 +308,48 @@
       <span class="panel-num mono">01 / 06</span>
       <h3 class="panel-name">PLAYFORGE</h3>
       <p class="panel-line">A fitness and habit app that works like a game.</p>
-      <p class="panel-body">Goals become quests, daily logging earns XP, and a coach answers questions about training and food. About 30 people have tried it, 14 of them made an account. Seven have logged a day, and three came back on a second day. What I care about now is the number who stay.</p>
       <p class="panel-meta mono">2026 · TypeScript, React, Vite, Supabase</p>
-      <p class="panel-links"><a href="https://playforge-fawn.vercel.app" target="_blank" rel="noopener">Live app</a><a href="https://github.com/aaravpachouri/PLAYFORGE" target="_blank" rel="noopener">Code</a></p>
+      <div class="panel-detail"></div>
     </div>
 
     <div class="panel" data-panel="jarvis" data-index="02">
       <span class="panel-num mono">02 / 06</span>
       <h3 class="panel-name">Jarvis-MultiAgent</h3>
       <p class="panel-line">Ten specialist AI agents behind one router.</p>
-      <p class="panel-body">A request goes in, the router works out which agents it needs, and the parts come back as one answer on a live dashboard. Each agent has a narrow job: search, research, code, planning, documents, systems, deployment checks, market research, memory. It runs offline by default and a language model is optional. CI runs the suite on Ubuntu and Windows.</p>
-      <p class="panel-meta mono">2026 · Python · 487 tests · MIT</p>
-      <p class="panel-links"><a href="https://github.com/aaravpachouri/Jarvis-MultiAgent" target="_blank" rel="noopener">Code</a></p>
+      <p class="panel-meta mono">2026 · Python · 870+ tests · MIT</p>
+      <div class="panel-detail"></div>
     </div>
 
     <div class="panel" data-panel="airaware" data-index="03">
       <span class="panel-num mono">03 / 06</span>
       <h3 class="panel-name">AirAware-India</h3>
       <p class="panel-line">Next-day air quality for Indian cities, with the honest version of the results.</p>
-      <p class="panel-body">Historical station data and live OpenAQ readings feed a dashboard that shows tomorrow's AQI, then reports how the model has actually done. On a held-out set of city-days it cut error from 18.81 to 16.41 AQI points. On cities it had never seen, it did not beat tomorrow-equals-today, and the README says so instead of hiding it.</p>
       <p class="panel-meta mono">2026 · Python, scikit-learn, Streamlit</p>
-      <p class="panel-links"><a href="https://github.com/aaravpachouri/AirAware-India" target="_blank" rel="noopener">Code</a><a href="https://airaware-india-s5nokzxacpzhwtvzwhscug.streamlit.app/" target="_blank" rel="noopener">Dashboard</a></p>
+      <div class="panel-detail"></div>
     </div>
 
     <div class="panel" data-panel="scamshield" data-index="04">
       <span class="panel-num mono">04 / 06</span>
       <h3 class="panel-name">ScamShield</h3>
       <p class="panel-line">Checks a suspicious message and explains why it's suspicious.</p>
-      <p class="panel-body">Paste a message, a link or a screenshot. It scores the risk, shows the evidence behind the score and suggests a safer next step, rather than handing back a label with nothing behind it. Built around the patterns that actually show up here: OTP requests, APK installs, advance fees, UPI collect traps, police pressure, Hinglish threats.</p>
       <p class="panel-meta mono">2026 · Python, FastAPI, React</p>
-      <p class="panel-links"><a href="https://scam-shield-lyart-pi.vercel.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/aaravpachouri/ScamShield" target="_blank" rel="noopener">Code</a></p>
+      <div class="panel-detail"></div>
     </div>
 
     <div class="panel" data-panel="inboxmind" data-index="05">
       <span class="panel-num mono">05 / 06</span>
       <h3 class="panel-name">InboxMind</h3>
       <p class="panel-line">A Gmail workspace that sorts the mail and drafts the replies.</p>
-      <p class="panel-body">Connects to Gmail, groups what has come in, marks what needs an answer and keeps track of follow-ups. It runs on a free instance with a Postgres database, so the first load after a quiet spell takes about a minute.</p>
       <p class="panel-meta mono">2026 · TypeScript, Node, Postgres</p>
-      <p class="panel-links"><a href="https://inboxmind-api-skqr.onrender.com" target="_blank" rel="noopener">Live</a><a href="https://github.com/aaravpachouri/InboxMind" target="_blank" rel="noopener">Code</a></p>
+      <div class="panel-detail"></div>
     </div>
 
     <div class="panel" data-panel="rag" data-index="06">
       <span class="panel-num mono">06 / 06</span>
       <h3 class="panel-name">RAG-Model</h3>
       <p class="panel-line">Questions answered from my own class notes, with the page cited.</p>
-      <p class="panel-body">Indexes my physics PDFs, retrieves the passages that matter and answers with a quote checked against the page it came from. When the notes don't cover something it says so instead of inventing an answer. It runs locally on a small vision model, and re-ingesting only touches files that changed.</p>
       <p class="panel-meta mono">2026 · Python, Ollama</p>
-      <p class="panel-links"><a href="https://github.com/aaravpachouri/RAG-Model" target="_blank" rel="noopener">Code</a></p>
+      <div class="panel-detail"></div>
     </div>
 
   </div>

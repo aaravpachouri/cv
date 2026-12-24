@@ -669,3 +669,152 @@ body.drawer-open .scrim{
   #outside .links a,#outside .todo-note{color:#000;border-color:#999}
   .drawer{background:#fff}
 }
+
+/* ==========================================================================
+   PROJECT DETAIL
+   The full write-up for each project lives inside its card in the markup.
+   On desktop the card shows the summary and the drawer renders the detail;
+   on a phone the detail sits in the card itself and the drawer is not used.
+   ========================================================================== */
+.card-detail{display:none}
+.panel-detail{margin:0 0 1.6rem}
+.panel-detail p{margin:0 0 1.05rem;color:rgba(242,236,223,.94);font-size:1rem;line-height:1.72}
+.panel-detail p:last-child{margin-bottom:0}
+.panel-detail .detail-facts{margin:1.4rem 0 0}
+.panel-detail .detail-facts>div{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:.3rem 1rem;padding:.7rem 0;border-top:1px solid rgba(242,236,223,.2)}
+.panel-detail .detail-facts>div:last-child{border-bottom:1px solid rgba(242,236,223,.2)}
+.panel-detail .detail-facts dt{color:rgba(242,236,223,.62);font-size:.6rem;padding-top:.2rem}
+.panel-detail .detail-facts dd{margin:0;color:rgba(242,236,223,.92);font-size:.95rem;line-height:1.55}
+.panel-detail .detail-links{display:flex;gap:1.4rem;flex-wrap:wrap;margin:1.5rem 0 0}
+.panel-detail .detail-links a{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(242,236,223,.4);
+  padding-bottom:.2rem;transition:color .3s,border-color .3s,transform .4s var(--ease);
+}
+.panel-detail .detail-links a::after{content:" ↗";font-size:.72em;color:rgba(242,236,223,.6);display:inline-block;transition:transform .4s var(--ease)}
+.panel-detail .detail-links a:hover{transform:translateY(-2px);color:var(--signal);border-color:var(--signal)}
+.panel.active .panel-detail{animation:rise .7s var(--ease) both;animation-delay:.15s}
+
+/* ==========================================================================
+   PHONE
+   A real phone page: one column, stacked projects with their full detail,
+   no sideways strip, no drawer, 44px tap targets, type that reads at arm's length.
+   ========================================================================== */
+@media (max-width:980px){
+  html,body{overflow-x:clip}
+  html{scroll-padding-top:0}
+  .page{padding:0 1.15rem}
+  .grain{animation:none}
+
+  /* scroll progress becomes a line across the top */
+  .progress{left:0;top:0;width:100%;height:2px}
+  .progress i{width:100%;height:100%;transform-origin:left center}
+
+  /* hero */
+  .rail{padding:1.15rem 0 1.7rem}
+  .tag{font-size:.66rem;padding:.36rem .5rem .32rem;margin-bottom:1.1rem}
+  .name{font-size:clamp(2.55rem,11.5vw,3.4rem);line-height:.9;margin-bottom:1rem}
+  .name .line{padding-bottom:.04em}
+  .statement{font-size:1.02rem;line-height:1.58;max-width:none}
+  .rail-bottom{margin-top:1.5rem}
+  .toc{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:.9rem}
+  .toc a{min-height:44px;padding:.6rem 0;font-size:.72rem;align-items:center;border-bottom:1px solid rgba(242,236,223,.12)}
+  .toc a::before{display:none}
+  .contact{gap:0}
+  .contact li{border-bottom:1px solid rgba(242,236,223,.12)}
+  .contact a{display:flex;align-items:center;min-height:44px;font-size:.98rem}
+  .contact .where{border:0;min-height:0;padding:.55rem 0 .2rem;font-size:.66rem}
+  .where{font-size:.66rem}
+
+  /* section heads */
+  .block{padding-top:1.9rem;margin-bottom:2.7rem;scroll-margin-top:0}
+  .sec-head{margin-bottom:1.25rem}
+  .sec-num{font-size:2.2rem;margin-bottom:.55rem}
+  h2{font-size:1.72rem;line-height:1.02}
+  .sec-note{font-size:.96rem;margin-top:.5rem;line-height:1.5}
+
+  /* work: the six projects stack, each with its detail in place */
+  .work{margin-bottom:2.7rem}
+  .work-sticky{padding:1.9rem 0 0}
+  .work-head{margin-bottom:1.1rem}
+  .work-head .sec-num{font-size:2.2rem;margin-bottom:.55rem}
+  .work-head h2{font-size:1.72rem}
+  .track-wrap{overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .track{display:block;overflow:visible;scroll-snap-type:none;padding:0;gap:0;transform:none!important}
+  .card{
+    display:block;flex:none;width:100%;min-height:0;
+    padding:1.15rem 0 1.5rem;border-top:1px solid var(--rule);
+    transform:none!important;opacity:1!important;cursor:auto;will-change:auto;
+  }
+  .card::after{display:none}
+  .card:hover .card-name{color:inherit;transform:none}
+  .card-idx{font-size:.68rem}
+  .card-name{font-size:1.72rem;line-height:1.04;margin:.55rem 0 .45rem}
+  .card-line{font-size:1rem;line-height:1.5;max-width:none}
+  .card-open{display:none}
+  .card-meta{margin-top:0;padding-top:1.1rem;font-size:.66rem}
+  .card-detail{display:block;margin-top:1rem}
+  .card-detail p{margin:0 0 .95rem;font-size:1rem;line-height:1.66;color:var(--body)}
+  .card-detail .detail-facts{margin:1.2rem 0 0;border-top:1px solid var(--rule)}
+  .card-detail .detail-facts>div{display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+  .card-detail .detail-facts dt{color:var(--pc,var(--accent));font-size:.66rem;letter-spacing:.12em}
+  .card-detail .detail-facts dd{margin:0;font-size:.99rem;line-height:1.55;color:var(--ink)}
+  .card-detail .detail-links{display:flex;gap:1.6rem;flex-wrap:wrap;margin:1.2rem 0 0}
+  .card-detail .detail-links a{
+    display:inline-flex;align-items:center;min-height:44px;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+    text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule);
+  }
+  .card-detail .detail-links a::after{content:" ↗";color:var(--pc,var(--accent))}
+  .work-foot{display:none}
+
+  /* the drawer is a desktop idea; on a phone every detail is already on the page */
+  .drawer,.scrim{display:none!important}
+  body.drawer-open{overflow:auto}
+
+  /* outside the repos */
+  .entries .entry-head{grid-template-columns:minmax(0,1fr);gap:.25rem;padding:1.15rem 0;min-height:44px}
+  .entry-head .idx{display:none}
+  .entry-meta{grid-column:1;text-align:left;padding-top:.15rem;font-size:.64rem}
+  .pname{font-size:1.42rem;line-height:1.08}
+  .pline{font-size:.98rem;line-height:1.5;margin-top:.3rem}
+  .entry-inner p{font-size:1rem;line-height:1.66}
+  .entry-inner p:last-child{margin-bottom:1.2rem}
+  .links a{display:inline-flex;align-items:center;min-height:44px;font-size:.68rem}
+
+  /* field and facts */
+  .field-band{gap:1.3rem;padding-top:1.1rem}
+  .field-num{font-size:clamp(3.6rem,17vw,5.2rem)}
+  .field-count{gap:.5rem}
+  .field-label{font-size:.66rem}
+  .facts .fact{grid-template-columns:minmax(0,1fr);gap:.25rem;padding:.95rem 0}
+  .fact dt{font-size:.66rem;padding-top:0}
+  .fact dd{font-size:1rem;line-height:1.55}
+  .fact .sub{font-size:.94rem;margin-top:.3rem}
+  .tools{font-size:.82rem;line-height:1.95}
+
+  /* footer */
+  .foot{margin-top:2.4rem;padding-top:1.1rem}
+  .foot p{font-size:.95rem;margin-bottom:.2rem}
+  .foot a{display:inline-flex;align-items:center;min-height:44px;border:0}
+  .totop{margin-top:.4rem!important}
+  .totop a{border:0}
+}
+
+@media (max-width:400px){
+  .name{font-size:2.5rem}
+  .card-name{font-size:1.58rem}
+  h2,.work-head h2{font-size:1.6rem}
+  .pname{font-size:1.32rem}
+}
+
+/* phone: the stack line sits under the project name, not under the links */
+@media (max-width:980px){
+  .card{display:flex;flex-direction:column}
+  .card-idx{order:1}
+  .card-name{order:2}
+  .card-line{order:3}
+  .card-meta{order:4;padding-top:.75rem}
+  .card-detail{order:5}
+  .card-open{order:6}
+}

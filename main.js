@@ -110,9 +110,24 @@
     }
   }
 
+  /* on a phone the cards are stacked and read, not tapped */
+  function cardMode() {
+    var phone = window.innerWidth <= 980;
+    cards.forEach(function (c) {
+      if (phone) {
+        c.removeAttribute('tabindex'); c.removeAttribute('role'); c.removeAttribute('aria-label');
+      } else {
+        var n = c.querySelector('.card-name');
+        c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button');
+        c.setAttribute('aria-label', 'Open ' + (n ? n.textContent : ''));
+      }
+    });
+  }
+
   function layoutWork() {
     if (!work || !track) return;
     layoutCards();
+    cardMode();
     if (window.innerWidth <= 980) {
       work.style.height = '';
       track.style.transform = '';
@@ -160,6 +175,11 @@
   function openDrawer(key) {
     var panel = panels.filter(function (p) { return p.dataset.panel === key; })[0];
     if (!panel) return;
+    /* the detail lives in the card; the drawer renders a copy of it */
+    var card = document.querySelector('.card[data-project="' + key + '"]');
+    var slot = panel.querySelector('.panel-detail');
+    var detail = card ? card.querySelector('.card-detail') : null;
+    if (slot && detail) slot.innerHTML = detail.innerHTML;
     var wasOpen = drawer.classList.contains('open');
     var from = current + 1;
     current = Math.max(0, order.indexOf(key));
@@ -198,8 +218,12 @@
   }
 
   document.querySelectorAll('.card').forEach(function (card) {
-    card.addEventListener('click', function () { openDrawer(card.dataset.project); });
+    card.addEventListener('click', function () {
+      if (window.innerWidth <= 980) return;
+      openDrawer(card.dataset.project);
+    });
     card.addEventListener('keydown', function (e) {
+      if (window.innerWidth <= 980) return;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(card.dataset.project); }
     });
   });
@@ -232,7 +256,10 @@
   function onScroll() {
     var y = window.pageYOffset || document.documentElement.scrollTop;
     var h = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) progress.style.transform = 'scaleY(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
+    if (progress) {
+      var pr = h > 0 ? Math.min(1, y / h) : 0;
+      progress.style.transform = window.innerWidth <= 980 ? 'scaleX(' + pr.toFixed(4) + ')' : 'scaleY(' + pr + ')';
+    }
 
     /* horizontal run */
     if (work && track && window.innerWidth > 980 && maxShift > 0) {
@@ -369,6 +396,15 @@
     var setClock = function () { clock.textContent = fmt.format(new Date()); };
     setClock();
     setInterval(setClock, 20000);
+  }
+
+  /* on a phone the one entry in "Outside the repos" reads open, like the projects */
+  if (window.innerWidth <= 980) {
+    document.querySelectorAll('.entry').forEach(function (e) {
+      e.classList.add('open');
+      var b = e.querySelector('.entry-head');
+      if (b) b.setAttribute('aria-expanded', 'true');
+    });
   }
 
   layoutWork();
