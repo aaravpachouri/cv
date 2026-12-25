@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarav Pachouri — CV</title>
+<meta name="description" content="Aarav Pachouri — student in Noida. Software he has built and shipped.">
+<meta property="og:title" content="Aarav Pachouri — CV">
+<meta property="og:description" content="Student in Noida. Six projects, one of them live with real users.">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141210'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23e0a02a' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.loader,.cursor,.grain{display:none!important}.reveal,.word{opacity:1!important;transform:none!important}.name .line>span{transform:none!important}.track{overflow-x:auto}</style></noscript>
+</head>
+<body class="loading" id="top">
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <span class="loader-name">Aarav Pachouri</span>
+    <div class="loader-bar"><i></i></div>
+    <span class="loader-count mono">000</span>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-label">open</span></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<a class="skip" href="#work">Skip to the work</a>
+
+<main class="page">
+
+  <aside class="rail">
+    <div class="rail-top">
+      <p class="tag mono">Curriculum vitae — 2026</p>
+      <h1 class="name">
+        <span class="line"><span>Aarav</span></span>
+        <span class="line"><span>Pachouri</span></span>
+      </h1>
+      <div class="name-rule" aria-hidden="true"><i></i></div>
+      <p class="statement" id="statement">Student in Noida. I build software, put it in front of people, and watch whether they come back to it.</p>
+    </div>
+
+    <div class="rail-bottom">
+      <nav class="toc" aria-label="Sections">
+        <a href="#work"><span class="mono">01</span><span class="toc-t">Work</span></a>
+        <a href="#outside"><span class="mono">02</span><span class="toc-t">Outside the repos</span></a>
+        <a href="#field"><span class="mono">03</span><span class="toc-t">On the field</span></a>
+        <a href="#education"><span class="mono">04</span><span class="toc-t">Education</span></a>
+        <a href="#tools"><span class="mono">05</span><span class="toc-t">Tools</span></a>
+      </nav>
+      <ul class="contact">
+        <li><a href="mailto:aaravpachouri21@gmail.com">aaravpachouri21@gmail.com</a></li>
+        <li><a href="https://github.com/aaravpachouri" target="_blank" rel="noopener">github.com/aaravpachouri</a></li>
+        <li class="mono where">Noida, India · <span id="clock">—</span> IST</li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="content">
+
+    <section class="work" id="work">
+      <div class="work-sticky">
+        <header class="work-head">
+          <span class="sec-num" aria-hidden="true">01</span>
+          <h2>Work</h2>
+          <p class="sec-note">Six things I've built. Four run live; two run on my own machine.</p>
+        </header>
+
+        <div class="track-wrap">
+          <div class="track" id="track">
+
+            <article class="card" data-project="playforge" tabindex="0" role="button" aria-label="Open PLAYFORGE">
+              <span class="card-idx mono">01</span>
+              <h3 class="card-name">PLAYFORGE</h3>
+              <p class="card-line">A fitness and habit app that works like a game.</p>
+              <div class="card-detail">
+      <p>Most habit apps show you a graph and a number, and by the third day the graph is the only thing looking at you. I wanted something I would open for its own sake, so PLAYFORGE turns a goal into a quest, gives XP for logging a day, and puts eight screens behind it: a game world, a quest board, a training arena, nutrition, habits, progress, a coach and settings.</p>
+      <p>It is React and TypeScript on Vite, Supabase for accounts and storage, and a small Node server for the parts that need a key. The training generator rotates three sessions a day and moves sets, reps and rest forward over a four-week block, so week one is familiar and week four is lighter again.</p>
+      <p>The hard part was nutrition. A seven-day plan wants a language model, and a free model is offline or slow more often than not. When the model fails, times out, or returns a plan that does not pass validation, the app builds a labelled fallback menu from the user's diet and allergens and says plainly that no model was used. It does not pass a template off as an AI answer.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>React, TypeScript, Vite, Supabase, Node</dd></div>
+        <div><dt class="mono">Tests</dt><dd>29 unit tests, run on every push</dd></div>
+        <div><dt class="mono">Tried it</dt><dd>About 30 people, 14 made an account, seven logged a day, three came back</dd></div>
+        <div><dt class="mono">Open</dt><dd>Retention is the number I am trying to move</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://playforge-fawn.vercel.app" target="_blank" rel="noopener">Live app</a><a href="https://github.com/aaravpachouri/PLAYFORGE" target="_blank" rel="noopener">Code</a></p>
+              </div>
+              <span class="card-meta mono">2026 · TypeScript, React, Vite, Supabase</span>
+              <span class="card-open mono">Read<span class="arrow">↗</span></span>
+            </article>
+
+            <article class="card" data-project="jarvis" tabindex="0" role="button" aria-label="Open Jarvis-MultiAgent">
+              <span class="card-idx mono">02</span>
+              <h3 class="card-name">Jarvis-MultiAgent</h3>
+              <p class="card-line">Ten specialist AI agents behind one router.</p>
+              <div class="card-detail">
+      <p>One chatbot doing every job does each one badly. JARVIS is ten agents with narrow jobs behind one front door: a router reads the request, works out which specialists it needs, splits compound requests into a workflow where dependent steps wait for their inputs, and merges the results into one answer.</p>
+      <p>Each agent declares what it can do instead of being hard-coded into the router, so adding an agent does not mean rewriting the routing. Every step is a typed contract with an ID, a parent and a timeout, and agents can hand work to each other. The dashboard reads the runtime event bus, so you watch a mission move.</p>
+      <p>The part I care about is honesty in the runtime. An agent shows ready only if a real handler is registered. A failed step marks everything that depended on it blocked instead of faking a result. The first version routed about half of everyday requests, so a learned advisor now fills in when the keyword rules and the model both miss. On a held-out set of 165 prompts, routing went from 48.5% to 73.9% with no false routes.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, SQLite, FastAPI dashboard, optional Ollama or Gemini</dd></div>
+        <div><dt class="mono">Tests</dt><dd>Over 870, passing on main, CI on Ubuntu and Windows</dd></div>
+        <div><dt class="mono">Routing</dt><dd>48.5% to 73.9% on my own held-out set, a signal rather than proof</dd></div>
+        <div><dt class="mono">Licence</dt><dd>MIT</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://github.com/aaravpachouri/Jarvis-MultiAgent" target="_blank" rel="noopener">Code</a></p>
+              </div>
+              <span class="card-meta mono">2026 · Python · 870+ tests · MIT</span>
+              <span class="card-open mono">Read<span class="arrow">↗</span></span>
+            </article>
+
+            <article class="card" data-project="airaware" tabindex="0" role="button" aria-label="Open AirAware-India">
+              <span class="card-idx mono">03</span>
+              <h3 class="card-name">AirAware-India</h3>
+              <p class="card-line">Next-day air quality for Indian cities, with the honest version of the results.</p>
+              <div class="card-detail">
+      <p>Air quality data is public and almost unreadable. AirAware forecasts tomorrow's AQI for Indian cities from historical city data, reads live station numbers from OpenAQ, and turns both into one plain sentence with a line on how far to trust it.</p>
+      <p>A Random Forest over 26 cities, a Streamlit dashboard, and a pipeline that has to be reproducible before it is allowed to be impressive: chronological splits, an imputer fitted only on training rows, a download that checks its own checksum and fails closed if the file has moved.</p>
+      <p>The interesting part is the baselines. Current AQI is the dominant predictor, so a model can look good by repeating today. Against persistence on 8,220 held-out city-days it cuts error from 18.81 to 16.41 AQI points, R squared 0.890. On six cities it had never seen, it lost to persistence, 28.25 against 22.19, and the bootstrap interval includes zero. The station-level model did not beat its baseline either, so that forecast is switched off in the dashboard and a public ledger collects same-station evidence instead. I published the negative results and gated the feature on them.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, scikit-learn, Streamlit, GitHub Actions</dd></div>
+        <div><dt class="mono">Headline</dt><dd>MAE 16.41 against 18.81 for tomorrow equals today, on 8,220 rows</dd></div>
+        <div><dt class="mono">Not shown</dt><dd>Cross-city generalisation, and live-station accuracy</dd></div>
+        <div><dt class="mono">Data</dt><dd>OpenAQ research estimates, not official CPCB readings</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://github.com/aaravpachouri/AirAware-India" target="_blank" rel="noopener">Code</a><a href="https://airaware-india-s5nokzxacpzhwtvzwhscug.streamlit.app/" target="_blank" rel="noopener">Dashboard</a></p>
+              </div>
+              <span class="card-meta mono">2026 · Python, scikit-learn, Streamlit</span>
+              <span class="card-open mono">Read<span class="arrow">↗</span></span>
+            </article>
+
+            <article class="card" data-project="scamshield" tabindex="0" role="button" aria-label="Open ScamShield">
+              <span class="card-idx mono">04</span>
+              <h3 class="card-name">ScamShield</h3>
+              <p class="card-line">Checks a suspicious message and explains why it's suspicious.</p>
+              <div class="card-detail">
+      <p>The scam messages that arrive here do not look like the ones in security blog posts. They arrive in Hinglish, as a screenshot, as a link with the letters spaced out. ScamShield takes a message, a link or a screenshot and returns a risk level with the evidence that produced it and a next step, instead of a label with nothing behind it.</p>
+      <p>A rules engine does the scoring: OTP requests, APK installs, advance fees, UPI collect traps, police pressure, urgency and threats. Text is normalised before it is matched, so spacing, unicode tricks and leetspeak do not carry a scam past the rules, and an awareness filter keeps "never share your OTP" out of the results. A language model is optional and can only raise a suspicion, never clear one. A repeat message hits a cache in under a millisecond instead of waiting on the model.</p>
+      <p>Across 1,387 messages in my labelled sets the rules score 99.8%, with three false positives and no missed scams. I do not present that as a real-world number, because most of those sets are template-generated or written by me, which makes it a robustness check. The false alarms taught me the most: a photo of an Aadhaar card sent to a relative, a college fee transfer, a crypto price alert.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, FastAPI, React, TypeScript</dd></div>
+        <div><dt class="mono">Tests</dt><dd>64, plus a nightly job that only opens a pull request if a candidate is strictly better</dd></div>
+        <div><dt class="mono">Speed</dt><dd>Rules run in milliseconds, cached repeats under a millisecond</dd></div>
+        <div><dt class="mono">Limit</dt><dd>My own test sets, not an independent benchmark</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://scam-shield-lyart-pi.vercel.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/aaravpachouri/ScamShield" target="_blank" rel="noopener">Code</a></p>
+              </div>
+              <span class="card-meta mono">2026 · Python, FastAPI, React</span>
+              <span class="card-open mono">Read<span class="arrow">↗</span></span>
+            </article>
+
+            <article class="card" data-project="inboxmind" tabindex="0" role="button" aria-label="Open InboxMind">
+              <span class="card-idx mono">05</span>
+              <h3 class="card-name">InboxMind</h3>
+              <p class="card-line">A Gmail workspace that sorts the mail and drafts the replies.</p>
+              <div class="card-detail">
+      <p>InboxMind starts from the inbox instead of from a chat box. It connects Gmail, keeps its own index, and sorts what arrives into priority, category, what needs an answer and what can wait.</p>
+      <p>FastAPI behind a React dashboard. A background worker polls every five minutes and only reads: it syncs, it classifies, it stops. Sending and deleting stay behind explicit confirmation, and a draft is only sent when the request carries confirm_send. Gmail paging is the part that breaks quietly, so the sync is written to page through a mailbox without dropping or duplicating a message, and to resume where it stopped.</p>
+      <p>Analysis has two paths: deterministic rules that always run, and an optional local model through Ollama for summaries and drafts. With no model the app still classifies, and it says which path produced the answer. It runs on a free instance, so the first load after a quiet spell takes about a minute.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, FastAPI, React, TypeScript, Postgres in the deployed copy</dd></div>
+        <div><dt class="mono">Backend</dt><dd>About 2,700 lines across 11 modules</dd></div>
+        <div><dt class="mono">Tests</dt><dd>54, with Gmail mocked so no real mailbox is touched</dd></div>
+        <div><dt class="mono">Limit</dt><dd>Free hosting sleeps after 15 minutes idle</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://inboxmind-api-skqr.onrender.com" target="_blank" rel="noopener">Live</a><a href="https://github.com/aaravpachouri/InboxMind" target="_blank" rel="noopener">Code</a></p>
+              </div>
+              <span class="card-meta mono">2026 · TypeScript, Node, Postgres</span>
+              <span class="card-open mono">Read<span class="arrow">↗</span></span>
+            </article>
+
+            <article class="card" data-project="rag" tabindex="0" role="button" aria-label="Open RAG-Model">
+              <span class="card-idx mono">06</span>
+              <h3 class="card-name">RAG-Model</h3>
+              <p class="card-line">Questions answered from my own class notes, with the page cited.</p>
+              <div class="card-detail">
+      <p>I revised from PDFs of class notes and kept getting answers I could not check. RAG-Model indexes the notes and answers only from them, with the page attached.</p>
+      <p>Pages are extracted with PyMuPDF, split into overlapping word chunks, embedded with a small sentence model and stored in ChromaDB. A cross-encoder reranker reorders the candidates, because embedding search alone scores near-identical chunks from the same document within a few percent of each other and picks the wrong page.</p>
+      <p>The hard part is making it abstain. Small local models answer from their training data even when told not to, so the reranker score is the gate: below the threshold the system says the notes do not cover it and never calls the model. Every answer prints the passages it used, with file and page, and the quote the model offers is checked word for word against what was retrieved. When it does not match, the citation is downgraded to unverified. Indexing is incremental, so adding one PDF costs only that PDF.</p>
+      <dl class="detail-facts">
+        <div><dt class="mono">Stack</dt><dd>Python, PyMuPDF, sentence-transformers, ChromaDB, Ollama</dd></div>
+        <div><dt class="mono">Tests</dt><dd>76, including abstention and end-to-end retrieval</dd></div>
+        <div><dt class="mono">Hardware</dt><dd>Embeddings on a laptop RTX 3050 with CUDA, CPU fallback</dd></div>
+        <div><dt class="mono">Limit</dt><dd>A question close to covered material can still pass the gate</dd></div>
+      </dl>
+      <p class="detail-links"><a href="https://github.com/aaravpachouri/RAG-Model" target="_blank" rel="noopener">Code</a></p>
+              </div>
+              <span class="card-meta mono">2026 · Python, Ollama</span>
+              <span class="card-open mono">Read<span class="arrow">↗</span></span>
+            </article>
+
+          </div>
+        </div>
+
+        <footer class="work-foot">
+          <span class="mono count" id="count">01 / 06</span>
+          <div class="bar"><i id="trackbar"></i></div>
+          <span class="mono hint" id="hint">Scroll →</span>
+        </footer>
+      </div>
+    </section>
+
+    <section class="block" id="outside">
+      <header class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">02</span>
+        <h2>Outside the repos</h2>
+        <p class="sec-note">Work that doesn't live in a repository of mine.</p>
+      </header>
+
+      <div class="entries">
+        <article class="entry reveal">
+          <button class="entry-head" aria-expanded="false" aria-controls="o1">
+            <span class="idx mono">01</span>
+            <span class="entry-title">
+              <span class="pname">A session-draw tool for one real person</span>
+              <span class="pline">Built for a pickleball organiser, and she runs her sessions off it.</span>
+            </span>
+            <span class="entry-meta mono">2026 · built for one user</span>
+          </button>
+          <div class="entry-body" id="o1">
+            <div class="entry-inner">
+              <p>A pickleball organiser in Bangalore runs a community of over a thousand members. She was drawing her match lists by hand for sessions of five or six players, working to her own rules: seed the strong players, balance the teams so a strong pair doesn't flatten a new one, give new players extra matches, put a break after two. I built that into PLAYFORGE for her, with her rules enforced rather than described. The first time she used it, she said it made her day. That was the first time something I built felt useful to someone other than me.</p>
+              <p class="links"><a href="https://github.com/aaravpachouri/PLAYFORGE" target="_blank" rel="noopener">Code</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="field">
+      <header class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">03</span>
+        <h2>On the field</h2>
+        <p class="sec-note">Cricket, and the leadership that came with it.</p>
+      </header>
+
+      <div class="field-band reveal">
+        <div class="field-count">
+          <span class="field-num" aria-hidden="true"><span>25</span></span>
+          <span class="field-rule" aria-hidden="true"><i></i></span>
+          <span class="field-label mono">cricket trophies</span>
+        </div>
+
+        <dl class="facts field-facts">
+          <div class="fact reveal" style="--d:0ms">
+            <dt class="mono">Captain</dt>
+            <dd>School cricket team</dd>
+          </div>
+          <div class="fact reveal" style="--d:110ms">
+            <dt class="mono">Prefect</dt>
+            <dd>School Sports Prefect</dd>
+          </div>
+          <div class="fact reveal" style="--d:220ms">
+            <dt class="mono">Award</dt>
+            <dd>Best Batsman of the Tournament</dd>
+          </div>
+        </dl>
+      </div>
+      <p class="sr-only">Twenty-five cricket trophies, captain of the school cricket team, School Sports Prefect, and Best Batsman of the Tournament.</p>
+    </section>
+
+    <section class="block" id="education">
+      <header class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">04</span>
+        <h2>Education</h2>
+      </header>
+
+      <dl class="facts">
+        <div class="fact reveal">
+          <dt class="mono">SAT</dt>
+          <dd>1400 — December 2026.<span class="sub">700 Reading and Writing, 700 Math.</span></dd>
+        </div>
+        <div class="fact reveal">
+          <dt class="mono">School</dt>
+          <dd>Gyanshree School, Noida &mdash; CBSE, Class 11.<span class="sub">Class 10 board exams, CBSE: 94%. Expected to finish school in 2028.</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="block" id="tools">
+      <header class="sec-head reveal">
+        <span class="sec-num" aria-hidden="true">05</span>
+        <h2>Tools</h2>
+        <p class="sec-note">What I actually reach for, across the six projects above.</p>
+      </header>
+      <p class="tools mono reveal">TypeScript · React · Vite · Node · Python · FastAPI · Postgres · Supabase · scikit-learn · Streamlit · Ollama · pytest · GitHub Actions</p>
+    </section>
+
+    <footer class="foot reveal">
+      <p class="mono">Aarav Pachouri · 2026</p>
+      <p><a href="mailto:aaravpachouri21@gmail.com">aaravpachouri21@gmail.com</a> · <a href="https://github.com/aaravpachouri" target="_blank" rel="noopener">GitHub</a></p>
+      <p class="totop"><a href="#top">Back to the top ↑</a></p>
+    </footer>
+
+  </div>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Project detail">
+  <button class="drawer-close mono" id="drawer-close">Close <span aria-hidden="true">✕</span></button>
+  <div class="drawer-scroll">
+
+    <div class="panel" data-panel="playforge" data-index="01">
+      <span class="panel-num mono">01 / 06</span>
+      <h3 class="panel-name">PLAYFORGE</h3>
+      <p class="panel-line">A fitness and habit app that works like a game.</p>
+      <p class="panel-meta mono">2026 · TypeScript, React, Vite, Supabase</p>
+      <div class="panel-detail"></div>
+    </div>
+
+    <div class="panel" data-panel="jarvis" data-index="02">
+      <span class="panel-num mono">02 / 06</span>
+      <h3 class="panel-name">Jarvis-MultiAgent</h3>
+      <p class="panel-line">Ten specialist AI agents behind one router.</p>
+      <p class="panel-meta mono">2026 · Python · 870+ tests · MIT</p>
+      <div class="panel-detail"></div>
+    </div>
+
+    <div class="panel" data-panel="airaware" data-index="03">
+      <span class="panel-num mono">03 / 06</span>
+      <h3 class="panel-name">AirAware-India</h3>
+      <p class="panel-line">Next-day air quality for Indian cities, with the honest version of the results.</p>
+      <p class="panel-meta mono">2026 · Python, scikit-learn, Streamlit</p>
+      <div class="panel-detail"></div>
+    </div>
+
+    <div class="panel" data-panel="scamshield" data-index="04">
+      <span class="panel-num mono">04 / 06</span>
+      <h3 class="panel-name">ScamShield</h3>
+      <p class="panel-line">Checks a suspicious message and explains why it's suspicious.</p>
+      <p class="panel-meta mono">2026 · Python, FastAPI, React</p>
+      <div class="panel-detail"></div>
+    </div>
+
+    <div class="panel" data-panel="inboxmind" data-index="05">
+      <span class="panel-num mono">05 / 06</span>
+      <h3 class="panel-name">InboxMind</h3>
+      <p class="panel-line">A Gmail workspace that sorts the mail and drafts the replies.</p>
+      <p class="panel-meta mono">2026 · TypeScript, Node, Postgres</p>
+      <div class="panel-detail"></div>
+    </div>
+
+    <div class="panel" data-panel="rag" data-index="06">
+      <span class="panel-num mono">06 / 06</span>
+      <h3 class="panel-name">RAG-Model</h3>
+      <p class="panel-line">Questions answered from my own class notes, with the page cited.</p>
+      <p class="panel-meta mono">2026 · Python, Ollama</p>
+      <div class="panel-detail"></div>
+    </div>
+
+  </div>
+  <footer class="drawer-nav">
+    <button id="prev" class="mono" type="button">← Previous</button>
+    <span id="drawer-count" class="mono">01 / 06</span>
+    <button id="next" class="mono" type="button">Next →</button>
+  </footer>
+</aside>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<script src="main.js"></script>
+</body>
+</html>
