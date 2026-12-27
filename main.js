@@ -9,37 +9,49 @@
   if (statement && !reduce) {
     var words = statement.textContent.trim().split(/\s+/);
     statement.innerHTML = words.map(function (w, i) {
-      return '<span class="word" style="transition-delay:' + (520 + i * 34) + 'ms">' + w + '</span>';
+      return '<span class="word" style="transition-delay:' + (660 + i * 46) + 'ms">' + w + '</span>';
     }).join(' ');
   }
 
-  /* ---------- loading state ---------- */
-  var loader = document.querySelector('.loader');
-  var count = document.querySelector('.loader-count');
-  var bar = document.querySelector('.loader-bar i');
+  /* ---------- the opening: a title card, a beat of stillness, then the cut ----------
+     The card types up, holds, then lifts in one movement. Nothing scrolls
+     while it is up. Under reduced motion there is no card at all. */
+  var card = document.getElementById('titlecard');
 
-  function ready() {
-    if (loader) loader.classList.add('done');
+  function startPage() {
     body.classList.remove('loading');
     body.classList.add('ready');
-    setTimeout(function () { if (loader && loader.parentNode) loader.parentNode.removeChild(loader); }, 1400);
     layoutWork();
+    onScroll();
   }
 
-  if (reduce || !loader) {
-    if (loader) loader.style.display = 'none';
-    body.classList.remove('loading');
-    body.classList.add('ready');
+  function dropCard() {
+    if (card && card.parentNode) card.parentNode.removeChild(card);
+  }
+
+  if (reduce || !card) {
+    dropCard();
+    /* let the rest of this file initialise before the first paint is driven */
+    setTimeout(startPage, 0);
   } else {
-    var start = performance.now(), dur = 760;
-    (function tick(now) {
-      var t = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - t, 3);
-      if (bar) bar.style.transform = 'scaleX(' + eased.toFixed(3) + ')';
-      if (count) count.textContent = String(Math.round(eased * 100)).padStart(3, '0');
-      if (t < 1) requestAnimationFrame(tick);
-      else setTimeout(ready, 120);
-    })(start);
+    var beat = window.innerWidth <= 980 ? 1700 : 1950;
+    requestAnimationFrame(function () { card.classList.add('play'); });
+    setTimeout(function () {
+      card.classList.add('lift');
+      startPage();
+      setTimeout(dropCard, 1200);
+    }, beat);
+  }
+
+  /* ---------- headings enter word by word, like a title sequence ---------- */
+  var headWords = Array.prototype.slice.call(document.querySelectorAll('.sec-head h2, .work-head h2'));
+  if (!reduce) {
+    headWords.forEach(function (h) {
+      var words = h.textContent.trim().split(/\s+/);
+      h.innerHTML = words.map(function (w, i) {
+        return '<span class="tw" style="--i:' + i + '"><i>' + w + '</i></span>';
+      }).join(' ');
+    });
   }
 
   /* ---------- scroll reveals ---------- */
@@ -87,7 +99,7 @@
     countEl.textContent = pad(i) + ' / ' + pad(order.length);
   }
 
-  var relX = [], cardW = [], lastQ = [];
+  var relX = [], cardW = [], lastQ = [], lead = 0, tail = 0;
 
   function layoutCards() {
     if (!cards.length) return;
@@ -136,7 +148,10 @@
     }
     var wrap = track.parentElement;
     maxShift = Math.max(0, track.scrollWidth - wrap.clientWidth);
-    work.style.height = (window.innerHeight + maxShift) + 'px';
+    /* a rest before the camera tracks, and a rest after it stops */
+    lead = Math.round(window.innerHeight * 0.42);
+    tail = Math.round(window.innerHeight * 0.26);
+    work.style.height = (window.innerHeight + maxShift + lead + tail) + 'px';
   }
   window.addEventListener('resize', function () { layoutWork(); onScroll(); });
   window.addEventListener('load', layoutWork);
@@ -249,6 +264,8 @@
 
   /* ---------- scroll driven ---------- */
   var progress = document.querySelector('.progress i');
+  var frameEl = document.querySelector('.frame');
+  var railTop = document.querySelector('.rail-top');
   var nums = Array.prototype.slice.call(document.querySelectorAll('.sec-num'));
   var blocks = Array.prototype.slice.call(document.querySelectorAll('.block'));
   var ticking = false;
@@ -264,8 +281,7 @@
     /* horizontal run */
     if (work && track && window.innerWidth > 980 && maxShift > 0) {
       var r = work.getBoundingClientRect();
-      var total = work.offsetHeight - window.innerHeight;
-      var p = clamp(-r.top / (total || 1), 0, 1);
+      var p = clamp((-r.top - lead) / (maxShift || 1), 0, 1);
       track.style.transform = 'translate3d(' + (-p * maxShift).toFixed(1) + 'px,0,0)';
       if (track.parentElement) track.parentElement.classList.toggle('scrolled', p > 0.02);
       if (trackbar) trackbar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
@@ -285,11 +301,20 @@
       if (num) num.classList.toggle('passed', b.getBoundingClientRect().top < window.innerHeight * 0.34);
     });
 
-    if (!reduce) {
+    /* the letterbox frames the opening only; past the hero the frame opens */
+    if (frameEl) frameEl.classList.toggle('away', y > window.innerHeight * 0.52);
+
+    /* the identity column drifts up as the shot moves, then settles */
+    if (!reduce && railTop && window.innerWidth > 980) {
+      var drift = Math.min(y * 0.014, 40);
+      railTop.style.transform = 'translate3d(0,' + (-drift).toFixed(1) + 'px,0)';
+    }
+
+    if (!reduce && window.innerWidth > 980) {
       nums.forEach(function (n) {
         var rr = n.getBoundingClientRect();
-        var off = (rr.top + rr.height / 2 - window.innerHeight / 2) * -0.05;
-        n.style.transform = 'translateY(' + clamp(off, -12, 12).toFixed(1) + 'px)';
+        var off = (rr.top + rr.height / 2 - window.innerHeight / 2) * -0.06;
+        n.style.transform = 'translateY(' + clamp(off, -10, 10).toFixed(1) + 'px)';
       });
     }
     ticking = false;
