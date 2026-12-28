@@ -14,18 +14,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.loader,.cursor,.grain{display:none!important}.reveal,.word{opacity:1!important;transform:none!important}.name .line>span{transform:none!important}.track{overflow-x:auto}</style></noscript>
+<noscript><style>.titlecard,.loader,.cursor,.grain,.frame,.vignette{display:none!important}body.loading{overflow:auto!important}.reveal,.word{opacity:1!important;transform:none!important}.name .line>span{transform:none!important}.tw>i{transform:none!important}.sec-head::after{transform:scaleX(1)!important}.track{overflow-x:auto}</style></noscript>
 </head>
 <body class="loading" id="top">
 
-<div class="loader" aria-hidden="true">
-  <div class="loader-inner">
-    <span class="loader-name">Aarav Pachouri</span>
-    <div class="loader-bar"><i></i></div>
-    <span class="loader-count mono">000</span>
+<div class="titlecard" id="titlecard" aria-hidden="true">
+  <div class="tc-inner">
+    <p class="tc-kicker mono">Curriculum vitae — 2026</p>
+    <p class="tc-title"><span class="tc-line"><i>Aarav</i></span><span class="tc-line"><i>Pachouri</i></span></p>
+    <span class="tc-rule"><i></i></span>
   </div>
+  <p class="tc-foot mono">Noida, India</p>
 </div>
 
+<div class="frame" aria-hidden="true"><i class="frame-t"></i><i class="frame-b"></i></div>
+<div class="vignette" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><span class="cursor-label">open</span></div>
 <div class="progress" aria-hidden="true"><i></i></div>
@@ -65,7 +68,7 @@
 
     <section class="work" id="work">
       <div class="work-sticky">
-        <header class="work-head">
+        <header class="work-head reveal">
           <span class="sec-num" aria-hidden="true">01</span>
           <h2>Work</h2>
           <p class="sec-note">Six things I've built. Four run live; two run on my own machine.</p>
@@ -282,6 +285,8 @@
       </dl>
     </section>
 
+    <div class="closing">
+
     <section class="block" id="tools">
       <header class="sec-head reveal">
         <span class="sec-num" aria-hidden="true">05</span>
@@ -296,6 +301,8 @@
       <p><a href="mailto:aaravpachouri21@gmail.com">aaravpachouri21@gmail.com</a> · <a href="https://github.com/aaravpachouri" target="_blank" rel="noopener">GitHub</a></p>
       <p class="totop"><a href="#top">Back to the top ↑</a></p>
     </footer>
+
+    </div>
 
   </div>
 </main>
